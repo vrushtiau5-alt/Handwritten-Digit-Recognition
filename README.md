@@ -1,207 +1,131 @@
-# Handwritten Digit Recognition System
+# Handwritten Digit Recognition System (v1.0.0 Final Release)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15%2B-orange.svg)](https://tensorflow.org/)
-[![Keras](https://img.shields.io/badge/Keras-3.0-red.svg)](https://keras.io/)
 [![Flask](https://img.shields.io/badge/Flask-3.0-green.svg)](https://flask.palletsprojects.com/)
+[![ReportLab](https://img.shields.io/badge/ReportLab-PDF-red.svg)](https://www.reportlab.com/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](Dockerfile)
+[![CI/CD Pipeline](https://github.com/user/repo/actions/workflows/python.yml/badge.svg)](.github/workflows/python.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An enterprise-grade Deep Learning application for real-time handwritten digit classification (0–9) using the MNIST benchmark dataset, TensorFlow/Keras, OpenCV, and a Flask web service.
+An enterprise-grade, production-ready Deep Learning platform for real-time handwritten digit classification (0–9) using TensorFlow/Keras, OpenCV, HTML5 Canvas, REST APIs, PDF Report Generation, Docker containerization, monitoring metrics, security hardening, and a cross-platform production WSGI server.
 
 ---
 
-## 📌 Project Introduction
-
-The **Handwritten Digit Recognition System** is designed to demonstrate an end-to-end computer vision and machine learning workflow. It encompasses data ingestion, data preprocessing, Convolutional Neural Network (CNN) model design, model training/evaluation, and web application deployment allowing users to draw or upload images for real-time digit recognition.
-
----
-
-## 🎯 Objectives
-
-1. **Modular Architecture**: Build a production-ready codebase adhering to PEP 8 standards, modular programming, robust exception handling, and full type hinting.
-2. **Data Pipeline**: Seamlessly load, inspect, normalize, and reshape the standard MNIST dataset for deep learning models.
-3. **Computer Vision Processing**: Utilize OpenCV and Pillow for advanced image input/output, noise reduction, Otsu binarization, auto-inversion, and digit cropping.
-4. **Deep Learning Model**: Design and train a high-accuracy Convolutional Neural Network (CNN) capable of recognizing digits 0 through 9 with >98% accuracy.
-5. **Interactive Web Interface**: Deploy an interactive web application allowing real-time canvas drawing and image uploads for inference.
-
----
-
-## ✨ Features (Day 1, Day 2 & Day 3 Status)
-
-- 📁 **Automated Directory Management**: Dynamically creates all required project directories on startup (`dataset/`, `models/`, `uploads/`, `results/`, etc.).
-- 📊 **Automated MNIST Data Loader**: Downloads and validates the standard MNIST handwritten digits dataset using TensorFlow Keras datasets API.
-- 🖼️ **Visualization & Inspection**: Auto-generates sample inspection plots of raw digits alongside target labels.
-- ⚙️ **Robust Custom Image Preprocessor**: Converts real-world mobile photos and scans into MNIST-standard tensors via noise filtering, Otsu thresholding, light/dark auto-inversion, bounding box cropping, and aspect-ratio centering.
-- 🧠 **Custom 8-Layer CNN Architecture**: Implements dual Conv2D + MaxPooling2D feature extractors followed by Dense classification layers and Dropout regularization.
-- 📈 **Training Metrics & Graphs**: Tracks epoch performance and exports high-resolution loss (`results/loss.png`) and accuracy (`results/accuracy.png`) graphs.
-- 📊 **Confusion Matrix & Classification Report**: Computes confusion matrix heatmap (`results/confusion_matrix.png`) and per-class precision/recall/F1 metrics.
-- 🔮 **Inference & Batch Prediction Engine**: Supports single-image CLI inference and batch folder evaluation with latency tracking (<1 sec).
-- 🖼️ **Prediction Probability Charts**: Generates 3-panel visual figures containing input photo, preprocessed 28x28 digit, top class, and 10-digit probability distribution bar charts.
-- 📝 **Prediction Performance Logging**: Records prediction events, confidence scores, and latency metrics to `results/logs/prediction.log`.
-- 🧪 **Automated Prediction Test Suite**: Includes automated test harness evaluating 10 sample digits.
-
----
-
-## 🖼️ Custom Image Preprocessing & Prediction Workflow
+## 📌 System Architecture Diagram
 
 ```text
-Input Custom Image (Photo/Scan)
-       │
-       ▼
-1. Grayscale Conversion (CV_BGR2GRAY)
-       │
-       ▼
-2. Gaussian Noise Filtering (5x5 Kernel)
-       │
-       ▼
-3. Otsu Automatic Binarization
-       │
-       ▼
-4. Border Intensity Check & Background Auto-Inversion
-       │
-       ▼
-5. Contour Extraction & Bounding Box Digit Cropping
-       │
-       ▼
-6. Square Aspect-Ratio Padding & Centering (28x28)
-       │
-       ▼
-7. Pixel Normalization (0.0 to 1.0 float32)
-       │
-       ▼
-8. Tensor Reshaping (1, 28, 28, 1)
-       │
-       ▼
-9. CNN Model Inference (digit_model.keras)
-       │
-       ▼
-JSON Prediction Output + Visualization Bar Chart
+[ User / Client Browser ] ───► [ Nginx / Security Middleware ]
+                                        │
+                                        ▼
+                            [ Cross-Platform WSGI Server ]
+                            (Waitress / Gunicorn via run.py)
+                                        │
+                                        ▼
+                            [ Flask Application Factory ]
+                              ├── /api/predict (REST API)
+                              ├── /api/predict-canvas (Base64)
+                              ├── /download-report (PDF Reports)
+                              ├── /metrics (System Monitoring)
+                              └── /health (Health Status)
+                                        │
+                                        ▼
+                            [ Computer Vision Pipeline ]
+                              ├── Magic Signature Validation
+                              ├── Otsu Binarization & Auto-Invert
+                              └── Centered Aspect-Ratio Resizing
+                                        │
+                                        ▼
+                            [ Pre-loaded CNN Model Singleton ]
+                            (8-Layer Architecture | 99.27% Acc)
 ```
 
 ---
 
-## 🖼️ Supported Image Formats
+## ✨ Full Production Feature Roadmap (Days 1–7)
 
-- `.png`
-- `.jpg`, `.jpeg`
-- `.bmp`
-- `.tiff`
-- `.webp`
-
----
-
-## 🛠️ Technologies Used
-
-| Category | Technology |
-| :--- | :--- |
-| **Language** | Python 3.10+ |
-| **Deep Learning** | TensorFlow 2.15+, Keras 3.0+ |
-| **Computer Vision** | OpenCV (`opencv-python`), Pillow (PIL) |
-| **Data & Metrics** | NumPy, Pandas, Matplotlib, Scikit-Learn |
-| **Web Framework** | Flask 3.0+, Gunicorn |
-| **Testing** | Pytest |
+- 📄 **Automated PDF Report Generator**: Generates downloadable PDF prediction audit reports (`src/report.py`) using ReportLab containing vision images, prediction metrics, probability tables, and model metadata saved in `reports/`.
+- 🖼 **Data Augmentation Engine**: Computer vision transform visualizer (`src/augmentation.py`) applying spatial rotation (+/-15°), scaling, translation, Gaussian noise, Gaussian blur, and brightness adjustments saved in `results/augmentation/`.
+- 🎨 **HTML5 Interactive Draw Canvas**: Draw digits in browser with mouse or mobile touch screen, brush size slider (5–25px), undo stroke stack, clear, download PNG, and real-time Base64 API inference.
+- 🔌 **RESTful API Architecture**: Complete REST API endpoints (`/api/predict`, `/api/predict-canvas`, `/api/history`, `/api/stats`, `/api/version`, `/api/export/csv`, `/api/export/json`).
+- 📜 **Persistent History & Backups**: Stores prediction logs in `history/predictions_history.json` and includes automated archive compressor (`backup.py`) saving ZIP backups in `backups/`.
+- 📊 **Model Analytics Dashboard**: Chart.js 10-digit class frequency bar chart and confidence tier doughnut chart.
+- 🐳 **Docker & Docker Compose**: Multi-stage Python 3.13-slim container build with volume mounts and automated health checks (`docker compose up`).
+- ⚡ **Cross-Platform WSGI Server**: Dynamic launcher (`run.py`) detecting OS platform and running Waitress on Windows or Gunicorn on Linux/macOS.
+- 📈 **Real-time Monitoring Metrics**: `/metrics` JSON endpoint tracking CPU utilization, RAM usage, process memory, server uptime, total prediction count, and average latency (`psutil`).
+- 🔒 **Security Hardening**: Enforces Security Headers (`X-Frame-Options`, `X-Content-Type-Options`, `Content-Security-Policy`), magic byte image signature validation (rejects non-image uploads), and 5MB payload limits.
+- 🤖 **GitHub Actions CI/CD**: Automated integration testing workflow (`.github/workflows/python.yml`) testing Python 3.10–3.13 and building Docker images.
+- 🧪 **Comprehensive Pytest Suite**: 35+ automated tests covering security, PDF reports, augmentation, pages, monitoring, config, deployment, canvas, and routes.
 
 ---
 
-## 📂 Folder Structure
+## 🌐 Web Application Pages & REST API Endpoints
 
-```text
-Handwritten-Digit-Recognition/
-│
-├── app.py                  # Web Application Entrypoint
-├── requirements.txt        # Production & Development Dependencies
-├── README.md               # Project Documentation
-├── .gitignore              # Git Ignore Specifications
-├── LICENSE                 # MIT License
-│
-├── dataset/                # Raw & Processed Dataset Storage
-├── models/                 # Serialized Models (digit_model.keras)
-├── notebooks/              # Jupyter Notebooks for EDA & Experiments
-│
-├── src/                    # Core Source Code Modules
-│   ├── dataset.py          # MNIST Data Loader & Inspection
-│   ├── preprocess.py       # Image Normalization & Tensor Reshaping
-│   ├── utils.py            # Project Utilities, Logging & Constants
-│   ├── model.py            # CNN Model Architecture Definition
-│   ├── train.py            # Model Training & Metric Visualization
-│   ├── evaluate.py         # Test Set Evaluation & Confusion Matrix
-│   ├── image_processor.py  # Custom Image Preprocessing Pipeline
-│   ├── predict.py          # Single/Batch Prediction Engine
-│   └── test_prediction.py  # Automated Test Harness
-│
-├── templates/              # HTML Templates for Flask Web App
-├── static/                 # Static Assets (css, js, images)
-│
-├── uploads/                # Directory for User-Uploaded Images
-│   └── test_samples/       # Generated Test Sample Images
-├── results/                # Generated Plots, Metrics & Evaluation Output
-│   ├── logs/               # Log Files (app.log, prediction.log)
-│   ├── accuracy.png        # Training vs Validation Accuracy Graph
-│   ├── loss.png            # Training vs Validation Loss Graph
-│   ├── confusion_matrix.png# Test Set Confusion Matrix Heatmap
-│   └── predictions/        # Prediction Visualizations & Bar Charts
-└── tests/                  # Automated Test Cases
+| View / API | Endpoint Path | Description | Output Format |
+| :--- | :--- | :--- | :--- |
+| **Home** | `/` | Upload Photo & Draw Canvas tabs. | HTML View |
+| **Analytics** | `/dashboard` | Chart.js Class Frequency & Confidence charts. | HTML View |
+| **History** | `/history` | Filterable prediction audit logs table. | HTML View |
+| **Model Info** | `/model-info` | 8-Layer CNN architecture & layer details. | HTML View |
+| **System Info**| `/system` | CPU, RAM, Python/TF/CV2 versions & 5s auto-refresh.| HTML View |
+| **Settings** | `/settings` | Dark/Light theme, animation & sound toggles. | HTML View |
+| **Help & FAQ** | `/help` | Step-by-step guides, API snippets & FAQs. | HTML View |
+| **About** | `/about` | Project goals, tech stack, developer info & license.| HTML View |
+| **PDF Download**| `/download-report/<filename>` | Download PDF prediction report. | PDF File |
+| **Predict API**| `POST /api/predict` | Multipart image upload prediction API. | JSON Payload |
+| **Canvas API** | `POST /api/predict-canvas` | Base64 canvas drawing prediction API. | JSON Payload |
+| **Metrics API**| `GET /metrics` | Real-time hardware CPU, RAM & latency metrics. | JSON Payload |
+
+---
+
+## 🐳 Docker Deployment
+
+```bash
+# Build Docker image
+docker build -t handwritten-digit-recognition:latest .
+
+# Run via Docker Compose
+docker compose up -d
 ```
 
 ---
 
-## 🚀 Execution Guide (Day 1, Day 2 & Day 3)
+## 🚀 Execution & Testing Guide
 
-### Step 1: Environment Setup
+### 1. Environment Setup
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+cp .env.example .env
 ```
 
-### Step 2: Model Training & Evaluation
+### 2. Run Full Pytest Suite (35+ Tests)
 ```powershell
-python -m src.train
-python -m src.evaluate
+python -m pytest
 ```
 
-### Step 3: Run Prediction on Single Custom Image
+### 3. Run Production WSGI Server
 ```powershell
-python -m src.predict --image uploads/test_samples/test_digit_7.png
+python run.py
 ```
 
-**Sample CLI JSON Output:**
-```json
-{
-  "digit": 7,
-  "confidence": 99.85,
-  "probabilities": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 99.85, 0.0, 0.15],
-  "execution_time_ms": 38.45,
-  "image_path": "uploads/test_samples/test_digit_7.png",
-  "visualization_path": "results/predictions/pred_test_digit_7.png"
-}
-```
-
-### Step 4: Run Batch Directory Prediction
-Predict all images inside `uploads/` folder:
+### 4. Generate Screenshots & Backups
 ```powershell
-python -m src.predict --folder uploads/test_samples/
-```
-
-### Step 5: Execute Automated Test Harness
-```powershell
-python -m src.test_prediction
+python src/screenshots.py
+python backup.py
 ```
 
 ---
 
-## 🛠️ Troubleshooting & Image Guidelines
+## 🚀 Future Scope & Roadmap
 
-| Issue | Root Cause | Built-in Resolution |
-| :--- | :--- | :--- |
-| **Light/White Background** | Mobile camera photos usually have dark ink on white paper | `invert_image_if_needed()` automatically detects bright borders and inverts pixel values to dark background with white digit. |
-| **Camera Noise & Shadows** | Illumination variations in room lighting | `remove_noise()` applies Gaussian blur smoothing, and `apply_threshold()` uses Otsu's adaptive binarization. |
-| **Digit Position / Size Variance** | User wrote digit in corner or at small scale | `crop_digit()` isolates the digit's bounding box, and `center_digit()` pads & resizes it centered inside a 28x28 canvas with a 4px margin. |
-| **Empty / Non-digit Images** | File has no foreground contours | `crop_digit()` validates contour areas and raises a clear `ValueError("No Digit Detected")`. |
+1. **Multi-Digit OCR Recognition**: Extend bounding-box cropping to recognize multi-digit strings (e.g. `45812`).
+2. **Mobile Native App (Flutter)**: Build mobile apps communicating with `/api/predict`.
+3. **Model Quantization (TensorFlow Lite)**: Convert model to `.tflite` for edge device execution.
 
 ---
 
-## 🔮 Future Scope
+## 📄 License
 
-- **Flask Web Interface**: Build an interactive web app with an HTML5 drawing canvas for real-time digit recognition.
-- **Model Deployment**: Package the web application using Gunicorn and Docker for cloud deployment.
+This project is licensed under the **MIT License**.

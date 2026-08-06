@@ -11,6 +11,8 @@ License: MIT
 from pathlib import Path
 from typing import Tuple, Optional, Dict, Any
 
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import tensorflow as tf

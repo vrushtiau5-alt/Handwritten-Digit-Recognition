@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Information | Handwritten Digit Recognition</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="{{ url_for('index') }}">
+                <i class="fa-solid me-1"></i> Handwritten Digit Recognition
+            </a>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">Home</a>
+                <a href="{{ url_for('dashboard_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">Analytics</a>
+                <a href="{{ url_for('history_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">History</a>
+                <a href="{{ url_for('model_info_view') }}" class="btn btn-sm btn-light text-primary rounded-pill px-3 fw-semibold">Model Info</a>
+                <a href="{{ url_for('system_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">System</a>
+                <a href="{{ url_for('help_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">Help</a>
+                <a href="{{ url_for('about_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">About</a>
+                <a href="{{ url_for('settings_view') }}" class="btn btn-sm btn-outline-light rounded-circle p-2" title="Settings"><i class="fa-solid fa-gear"></i></a>
+                <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark/Light Mode">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-5 flex-grow-1 animate-fade-in">
+        
+        <div class="mb-4">
+            <h2 class="fw-bold mb-1"><i class="fa-solid fa-microchip text-primary me-2"></i> CNN Model Specifications & Architecture</h2>
+            <p class="text-muted small mb-0">Detailed breakdown of the 8-Layer Sequential Convolutional Neural Network trained on MNIST data.</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <!-- Architecture Specifications Card -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-transparent border-bottom-0 pt-4 px-4 pb-0">
+                        <h5 class="card-title fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-primary"></i> Layer Hyperparameters & Operations
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 text-nowrap">
+                                <thead class="bg-body-tertiary">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Layer Type</th>
+                                        <th>Filters / Neurons</th>
+                                        <th>Kernel / Dropout</th>
+                                        <th>Activation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td><strong>Conv2D</strong></td><td>32 Filters</td><td>3 × 3 Kernel</td><td><span class="badge bg-primary-subtle text-primary">ReLU</span></td></tr>
+                                    <tr><td>2</td><td><strong>MaxPooling2D</strong></td><td>-</td><td>2 × 2 Pool</td><td>-</td></tr>
+                                    <tr><td>3</td><td><strong>Conv2D</strong></td><td>64 Filters</td><td>3 × 3 Kernel</td><td><span class="badge bg-primary-subtle text-primary">ReLU</span></td></tr>
+                                    <tr><td>4</td><td><strong>MaxPooling2D</strong></td><td>-</td><td>2 × 2 Pool</td><td>-</td></tr>
+                                    <tr><td>5</td><td><strong>Flatten</strong></td><td>-</td><td>Tensor Vector</td><td>-</td></tr>
+                                    <tr><td>6</td><td><strong>Dense</strong></td><td>128 Neurons</td><td>-</td><td><span class="badge bg-primary-subtle text-primary">ReLU</span></td></tr>
+                                    <tr><td>7</td><td><strong>Dropout</strong></td><td>-</td><td>50% Rate</td><td>-</td></tr>
+                                    <tr><td>8</td><td><strong>Dense (Output)</strong></td><td>10 Neurons</td><td>-</td><td><span class="badge bg-success-subtle text-success">Softmax</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Metrics Card -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-transparent border-bottom-0 pt-4 px-4 pb-0">
+                        <h5 class="card-title fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-primary"></i> Benchmarks & Parameters
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="list-group list-group-flush border-0">
+                            <div class="list-group-item bg-transparent border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fa-solid fa-expand text-secondary me-2"></i> Input Tensor Shape</span>
+                                <span class="fw-semibold">28 × 28 × 1 (Grayscale)</span>
+                            </div>
+                            <div class="list-group-item bg-transparent border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fa-solid fa-circle-nodes text-primary me-2"></i> Total Parameters</span>
+                                <span class="fw-semibold">208,650 Parameters</span>
+                            </div>
+                            <div class="list-group-item bg-transparent border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fa-solid fa-sliders text-warning me-2"></i> Optimizer</span>
+                                <span class="fw-semibold">Adam (lr=0.001)</span>
+                            </div>
+                            <div class="list-group-item bg-transparent border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fa-solid fa-chart-line text-danger me-2"></i> Loss Function</span>
+                                <span class="fw-semibold">Categorical Crossentropy</span>
+                            </div>
+                            <div class="list-group-item bg-transparent border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fa-solid fa-clock-rotate-left text-info me-2"></i> Epochs / Batch Size</span>
+                                <span class="fw-semibold">15 Epochs / 64 Batch</span>
+                            </div>
+                            <div class="list-group-item bg-transparent border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fa-solid fa-trophy text-success me-2"></i> Test Accuracy</span>
+                                <span class="badge bg-success-subtle text-success fs-6 fw-bold">99.27%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-body-tertiary border-top py-4 mt-auto">
+        <div class="container text-center text-muted small">
+            <p class="mb-0">&copy; <span id="currentYear">2026</span> Handwritten Digit Recognition System</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

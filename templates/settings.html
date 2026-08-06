@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Settings | Handwritten Digit Recognition</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="{{ url_for('index') }}">
+                <i class="fa-solid me-1"></i> Handwritten Digit Recognition
+            </a>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">Home</a>
+                <a href="{{ url_for('dashboard_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">Analytics</a>
+                <a href="{{ url_for('history_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">History</a>
+                <a href="{{ url_for('model_info_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">Model Info</a>
+                <a href="{{ url_for('system_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">System</a>
+                <a href="{{ url_for('help_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">Help</a>
+                <a href="{{ url_for('about_view') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">About</a>
+                <a href="{{ url_for('settings_view') }}" class="btn btn-sm btn-light text-primary rounded-circle p-2" title="Settings"><i class="fa-solid fa-gear"></i></a>
+                <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark/Light Mode">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-5 flex-grow-1 animate-fade-in">
+        
+        <div class="mb-4">
+            <h2 class="fw-bold mb-1"><i class="fa-solid fa-sliders text-primary me-2"></i> Application Preferences & Settings</h2>
+            <p class="text-muted small mb-0">Customize visual themes, animations, audio notifications, and client behaviors (Saved in LocalStorage).</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    
+                    <!-- Theme Settings -->
+                    <div class="mb-4 pb-3 border-bottom">
+                        <h6 class="fw-bold mb-2"><i class="fa-solid fa-palette text-primary me-2"></i> Color Theme Mode</h6>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="themeRadio" id="themeLight" value="light">
+                                <label class="form-check-label" for="themeLight"><i class="fa-solid fa-sun text-warning me-1"></i> Light Theme</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="themeRadio" id="themeDark" value="dark">
+                                <label class="form-check-label" for="themeDark"><i class="fa-solid fa-moon text-primary me-1"></i> Dark Theme</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UI Animations Toggle -->
+                    <div class="mb-4 pb-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-bold mb-1"><i class="fa-solid fa-wand-magic-sparkles text-primary me-2"></i> UI Micro-Animations</h6>
+                            <p class="text-muted small mb-0">Enable smooth CSS transitions and step loading animations.</p>
+                        </div>
+                        <div class="form-check form-switch fs-4">
+                            <input class="form-check-input" type="checkbox" id="animationToggle" checked>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Sound Effects Toggle -->
+                    <div class="mb-4 pb-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-bold mb-1"><i class="fa-solid fa-volume-high text-primary me-2"></i> Audio Sound Effects</h6>
+                            <p class="text-muted small mb-0">Play subtle audio chime when digit prediction completes.</p>
+                        </div>
+                        <div class="form-check form-switch fs-4">
+                            <input class="form-check-input" type="checkbox" id="soundToggle">
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" id="resetSettingsBtn">Reset to Defaults</button>
+                        <button type="button" class="btn btn-primary rounded-pill px-5 fw-semibold" id="saveSettingsBtn">Save Settings</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-body-tertiary border-top py-4 mt-auto">
+        <div class="container text-center text-muted small">
+            <p class="mb-0">&copy; <span id="currentYear">2026</span> Handwritten Digit Recognition System</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeLight = document.getElementById('themeLight');
+            const themeDark = document.getElementById('themeDark');
+            const animationToggle = document.getElementById('animationToggle');
+            const soundToggle = document.getElementById('soundToggle');
+            const saveBtn = document.getElementById('saveSettingsBtn');
+            const resetBtn = document.getElementById('resetSettingsBtn');
+
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            if (currentTheme === 'dark') themeDark.checked = true;
+            else themeLight.checked = true;
+
+            animationToggle.checked = localStorage.getItem('animations') !== 'false';
+            soundToggle.checked = localStorage.getItem('sound') === 'true';
+
+            saveBtn.addEventListener('click', () => {
+                const selTheme = themeDark.checked ? 'dark' : 'light';
+                localStorage.setItem('theme', selTheme);
+                document.documentElement.setAttribute('data-bs-theme', selTheme);
+                localStorage.setItem('animations', animationToggle.checked);
+                localStorage.setItem('sound', soundToggle.checked);
+                alert('Settings saved successfully!');
+            });
+
+            resetBtn.addEventListener('click', () => {
+                localStorage.clear();
+                location.reload();
+            });
+        });
+    </script>
+</body>
+</html>

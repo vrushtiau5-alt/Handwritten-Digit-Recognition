@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Handwritten Digit Recognition System - Enhanced SaaS Design System
+   Features: Light & Dark Theme CSS Variables, Glassmorphism, Micro-animations,
+   Dropzone Highlights, Progress Step Spinners & Responsive Breakpoints.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Root Variables (Light Mode Default)
+   -------------------------------------------------------------------------- */
+:root {
+    --primary-color: #4f46e5;
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+    --hero-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #2563eb 100%);
+    --bg-body: #f8fafc;
+    --card-bg: #ffffff;
+    --card-border: rgba(226, 232, 240, 0.8);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --drop-bg: #f1f5f9;
+    --drop-border: #cbd5e1;
+    --drop-hover: #e0e7ff;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    --hover-shadow: 0 20px 30px -10px rgba(79, 70, 229, 0.2);
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --transition-speed: 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode Override Variables
+   -------------------------------------------------------------------------- */
+[data-bs-theme="dark"] {
+    --primary-color: #6366f1;
+    --primary-gradient: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+    --hero-gradient: linear-gradient(135deg, #312e81 0%, #4c1d95 50%, #1e3a8a 100%);
+    --bg-body: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: rgba(51, 65, 85, 0.8);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --drop-bg: #334155;
+    --drop-border: #475569;
+    --drop-hover: #312e81;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --hover-shadow: 0 20px 30px -10px rgba(99, 102, 241, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Global Layout & Background Transition
+   -------------------------------------------------------------------------- */
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed), border-color var(--transition-speed);
+    box-shadow: var(--card-shadow);
+}
+
+.card:hover {
+    box-shadow: var(--hover-shadow);
+}
+
+.bg-gradient-primary {
+    background: var(--primary-gradient) !important;
+}
+
+.card-hero {
+    background: var(--hero-gradient) !important;
+    border-radius: 1.5rem !important;
+    box-shadow: var(--hover-shadow) !important;
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar & Dark Mode Toggle Button
+   -------------------------------------------------------------------------- */
+.navbar {
+    transition: background-color var(--transition-speed);
+}
+
+.theme-toggle-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    transition: all var(--transition-speed);
+    cursor: pointer;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(15deg) scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   Drag & Drop Zone & File Preview
+   -------------------------------------------------------------------------- */
+.drop-zone {
+    background-color: var(--drop-bg);
+    border-color: var(--drop-border) !important;
+    transition: all var(--transition-speed);
+    cursor: pointer;
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+    background-color: var(--drop-hover);
+    border-color: var(--primary-color) !important;
+    transform: scale(1.01);
+}
+
+.file-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-img {
+    max-height: 220px;
+    object-fit: contain;
+    transition: transform var(--transition-speed);
+}
+
+.preview-img:hover {
+    transform: scale(1.03);
+}
+
+/* --------------------------------------------------------------------------
+   Digit Prediction Badges & Probability Bars
+   -------------------------------------------------------------------------- */
+.digit-badge {
+    width: 110px;
+    height: 110px;
+    background: var(--primary-gradient) !important;
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 16px rgba(99, 102, 241, 0);
+    }
+}
+
+.progress {
+    background-color: var(--drop-bg);
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & Micro-Interactions
+   -------------------------------------------------------------------------- */
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca 0%, #312e81 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Toast Container Positioning
+   -------------------------------------------------------------------------- */
+.toast-container {
+    z-index: 1090;
+}
+
+/* --------------------------------------------------------------------------
+   Animations (Fade In & Slide Up)
+   -------------------------------------------------------------------------- */
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout Fixes
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .digit-badge {
+        width: 90px;
+        height: 90px;
+    }
+    .display-5 {
+        font-size: 2.2rem;
+    }
+}

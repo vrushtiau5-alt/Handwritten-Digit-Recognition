@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional, Union, Tuple
 
 import cv2
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import tensorflow as tf

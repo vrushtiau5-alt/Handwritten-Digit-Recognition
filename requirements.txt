@@ -8,4 +8,8 @@ scikit-learn
 flask
 Pillow
 gunicorn
+waitress
+python-dotenv
+psutil
+reportlab
 pytest

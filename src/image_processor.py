@@ -25,6 +25,37 @@ class CustomImageProcessor:
     """
 
     @staticmethod
+    def validate_image_signature(file_path: Union[str, Path]) -> bool:
+        """Validate image magic header byte signatures to reject non-image files.
+
+        Args:
+            file_path (Union[str, Path]): Path to target file.
+
+        Returns:
+            bool: True if file signature matches PNG, JPEG, GIF, or BMP headers.
+        """
+        target_path = Path(file_path)
+        if not target_path.exists():
+            return False
+
+        try:
+            with open(target_path, "rb") as f:
+                header = f.read(8)
+
+            # Check magic signatures
+            if header.startswith(b"\x89PNG\r\n\x1a\n"):
+                return True  # PNG
+            if header.startswith(b"\xff\xd8\xff"):
+                return True  # JPEG/JPG
+            if header.startswith(b"GIF87a") or header.startswith(b"GIF89a"):
+                return True  # GIF
+            if header.startswith(b"BM"):
+                return True  # BMP
+            return False
+        except Exception:
+            return False
+
+    @staticmethod
     def load_image(file_path: Union[str, Path]) -> np.ndarray:
         """Load an image from disk using OpenCV with PIL fallback.
 
@@ -36,7 +67,7 @@ class CustomImageProcessor:
 
         Raises:
             FileNotFoundError: If the image file path does not exist.
-            ValueError: If the file is empty, corrupted, or unsupported.
+            ValueError: If the file is empty, corrupted, non-image, or unsupported.
         """
         target_path = Path(file_path)
 
@@ -47,6 +78,11 @@ class CustomImageProcessor:
 
         if target_path.stat().st_size == 0:
             msg = f"Empty Image File: File '{target_path}' has 0 bytes size."
+            logger.error(msg)
+            raise ValueError(msg)
+
+        if not CustomImageProcessor.validate_image_signature(target_path):
+            msg = f"Security Error: File '{target_path.name}' failed magic byte image signature validation."
             logger.error(msg)
             raise ValueError(msg)
 
