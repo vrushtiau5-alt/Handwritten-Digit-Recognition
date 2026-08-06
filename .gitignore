@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dataset and Models
+dataset/*.npz
+dataset/*.gz
+models/*.h5
+models/*.keras
+models/*.json
+models/*.pb
+models/variables/
+
+# Uploads & Runtime Outputs (preserve directory structure via .gitkeep)
+uploads/*
+!uploads/.gitkeep
+results/*
+!results/.gitkeep
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
